@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" id="metaThemeColor" content="#060608">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Sign in — ZENX</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=4.0">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (function() {
+            try {
+                document.documentElement.setAttribute("data-theme", "dark");
+                var m = document.getElementById("metaThemeColor");
+                if (m) m.setAttribute("content", "#060608");
+            } catch (_) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="/assets/styles.css?v=8.3">
+    <link rel="stylesheet" href="/assets/ob49_upgrade.css?v=6.5">
+</head>
+
+<body class="user-portal-body">
+
+    <!-- ==================== LOGIN SCREEN (zenxstore.xyz/) ==================== -->
+    <div id="loginView" class="kv-gate">
+        <div id="loginAnnouncementBanner" class="ph-banner lvl-warn hidden" role="status">
+            <div class="ph-banner-inner">
+                <span id="loginAnnounceTag" class="ph-banner-ic" aria-hidden="true">!</span>
+                <span id="loginAnnounceText" class="ph-banner-txt"></span>
+            </div>
+        </div>
+
+        <main class="kv-stage">
+            <section class="kv-card" aria-label="ZENX Access Login">
+                <div class="kv-logo-wrap">
+                    <img class="kv-logo" src="/assets/zenx-logo.png?v=4.0" alt="ZENX" width="84" height="84">
+                </div>
+
+                <form id="loginForm" class="kv-form" autocomplete="off" novalidate>
+                    <label class="kv-label" for="licenseKeyInput" data-i18n="accessKeyLabel">ACCESS KEY</label>
+
+                    <div class="kv-input-frame">
+                        <input id="licenseKeyInput" class="kv-input mono" type="text" name="license_key" placeholder="ZENX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="kv-unlock-btn">
+            <span id="loginSubmitText" class="submit-label" data-i18n="continueBtn">UNLOCK</span>
+          </button>
+
+                    <div id="loginErrorBox" class="kv-error-box hidden" role="alert">
+                        <span id="loginErrorText"></span>
+                    </div>
+                </form>
+            </section>
+
+            <p class="kv-footer-note" data-i18n="loginHelpMain">no key? contact your seller.</p>
+        </main>
+    </div>
+
+    <!-- ==================== USER DASHBOARD (ZENX CONTROL PANEL) ==================== -->
+    <div id="dashboardView" class="app-shell kv-app-shell hidden" data-active-tab="home">
+
+        <!-- Live Admin Top Announcement / Maintenance Banner -->
+        <div id="siteAnnouncementBanner" class="ph-banner lvl-warn hidden" role="status">
+            <div class="ph-banner-inner">
+                <span id="siteAnnounceTag" class="ph-banner-ic" aria-hidden="true">!</span>
+                <span id="siteAnnounceText" class="ph-banner-txt"></span>
+            </div>
+        </div>
+
+        <!-- Minimal Top Bar (• ACTIVE on Home / Tab Title on Features & Manage + 文A Toggle) -->
+        <header class="app-header kv-app-header">
+            <div class="header-left">
+                <span id="keyStatusBadge" class="kv-status-ind is-active">
+          <span class="kv-status-dot"></span>
+                <span class="kv-status-txt">ACTIVE</span>
+                </span>
+                <span id="kvHeaderTitle" class="kv-header-title">ฟีเจอร์</span>
+                <span id="reconnectingPill" class="t-badge t-badge-amber hidden"><span class="sq-dot amber"></span><span>Reconnecting...</span></span>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" id="kvLangToggleBtn" class="kv-lang-btn" title="สลับภาษา / Switch Language" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8l6 6"/>
+            <path d="M4 14l6-6 2-3"/>
+            <path d="M2 5h12"/>
+            <path d="M7 2h1"/>
+            <path d="M22 22l-5-10-5 10"/>
+            <path d="M14 18h6"/>
+          </svg>
+        </button>
+            </div>
+        </header>
+
+        <main class="app-scroll kv-app-scroll" id="appScroll">
+
+            <!-- ==================== TAB 1: HOME (Minimal Vault Home) ==================== -->
+            <section class="tab-pane is-active kv-home-pane" id="paneHome" data-pane="home">
+
+                <div id="uidBlockedBanner" class="uid-alert-banner hidden" role="alert">
+                    <div class="uid-alert-head">
+                        <span class="t-badge t-badge-rose"><span class="sq-dot offline"></span><span>UID BLOCKED · VANILLA</span></span>
+                        <button type="button" class="text-action-btn" data-jump-tab="license" data-i18n="manageAccountsCta">จัดการรหัสเกม ↗</button>
+                    </div>
+                    <div id="uidBlockedBannerText" class="uid-alert-text"></div>
+                </div>
+
+                <div id="homeSafeLockBadge" class="ph-banner lvl-warn hidden" role="status" style="margin-bottom:10px">
+                    <div class="ph-banner-inner">
+                        <span class="ph-banner-ic" aria-hidden="true">🔒</span>
+                        <span class="ph-banner-txt">SAFE LOCK เปิดอยู่ทั่วระบบ — จำกัดฟีเจอร์เสี่ยงสูงเพื่อป้องกันไอดี</span>
+                    </div>
+                </div>
+
+                <div class="kv-home-stage">
+                    <div class="kv-home-emblem">
+                        <img class="kv-home-logo" src="/assets/zenx-logo.png?v=4.0" alt="ZENX" width="160" height="160">
+                    </div>
+
+                    <div class="kv-home-meta" aria-label="Device and subscription status">
+                        <div class="kv-home-meta-row">
+                            <span class="kv-home-meta-k">HWID</span>
+                            <span id="homeHwidVal" class="kv-home-meta-v mono">--</span>
+                        </div>
+                        <div class="kv-home-meta-row">
+                            <span class="kv-home-meta-k" data-i18n="homeDeviceLabel">อุปกรณ์</span>
+                            <span id="keyDeviceOs" class="kv-home-meta-v mono">--</span>
+                        </div>
+                        <div class="kv-home-meta-row">
+                            <span class="kv-home-meta-k" data-i18n="homeExpiresLabel">หมดอายุใน</span>
+                            <span id="keyCountdown" class="kv-home-meta-v mono tnum">--</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="happImportBtn" class="kv-happ-cta">
+            <svg class="kv-happ-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            <span data-i18n="addToHappCta">เพิ่มไปยัง HAPP</span>
+          </button>
+                    <p class="kv-home-edition-badge mono" data-i18n="editionSupportBadge" style="margin-top:10px;font-size:11.5px;opacity:.84;text-align:center">รองรับทั้ง Free Fire ธรรมดา &amp; FF MAX (Auto-Detect)</p>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: FEATURES (Minimal Vault Control Stack) ==================== -->
+            <section class="tab-pane kv-feat-pane" id="paneFeatures" data-pane="features">
+                <div id="apexLiveStatusBar" class="apex-live-bar" aria-label="Live system telemetry">
+                    <span id="apexBarProxy" class="apex-pill"><span class="apex-dot"></span><span>Proxy: --</span></span>
+                    <span id="apexBarNode" class="apex-pill mono">Node: --</span>
+                    <span id="apexBarLock" class="apex-pill mono">Lock: --</span>
+                    <span id="apexBarHwid" class="apex-pill">HWID: --</span>
+                    <span id="apexBarUids" class="apex-pill mono">UID: 0/5</span>
+                </div>
+                <div id="featuresStack" class="kv-feat-stack">
+
+                    <!-- 00. CLIENT EDITION & RISK STATUS -->
+                    <div id="featSafeLockBadge" class="ph-banner lvl-warn hidden" role="status" style="margin-bottom:10px">
+                        <div class="ph-banner-inner">
+                            <span class="ph-banner-ic" aria-hidden="true">🔒</span>
+                            <span class="ph-banner-txt">SAFE LOCK ON — แอดมินจำกัดโหมดปลอดภัย (ไม่เกิน 0.80 · ปิด Headshot Halal / AimLag / Stand Headlock)</span>
+                        </div>
+                    </div>
+                    <div id="keyMissingBanner" class="hidden" role="alert" style="margin:0 0 10px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5;font-weight:600;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.55);color:#fecaca"></div>
+                    <article class="kv-feat-card" id="cardClientEdition">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M8 12h4M10 10v4M15.5 11h.01M17.5 13h.01"/></svg>
+                                <h2 class="kv-feat-title" data-i18n="clientEditionLabel">รุ่นเกม (Client Edition)</h2>
+                                <span id="clientEditionBadge" class="apex-safe-chip mono">AUTO · จับอัตโนมัติ</span>
+                            </div>
+                            <span class="kv-risk-pill" id="featRiskTierBadge">
+                <span class="sq-dot online"></span>
+                            <span id="featRiskTierText">SAFE</span>
+                            </span>
+                        </div>
+                        <div id="clientEditionBox" style="margin-top:8px">
+                            <div class="kv-chip-group" id="clientEditionGroup" role="group" aria-label="รุ่นเกม (Client Edition)">
+                                <button type="button" class="kv-chip is-selected" data-client-edition="auto" data-i18n="editionOptAuto">Auto (แนะนำ · จับอัตโนมัติ)</button>
+                                <button type="button" class="kv-chip" data-client-edition="ff_regular" data-i18n="editionOptRegular">FF ธรรมดา</button>
+                                <button type="button" class="kv-chip" data-client-edition="ffmax" data-i18n="editionOptMax">FF MAX</button>
+                            </div>
+                            <p class="kv-feat-desc" data-i18n="editionSupportSub" style="margin:6px 0 0;font-size:11px;opacity:.82">รองรับทั้ง Free Fire ธรรมดา &amp; FF MAX (Auto-Detect) · สลับตารางปืน 146 คอลัมน์อัตโนมัติ ไม่ต้องเปลี่ยนลิงก์ Happ</p>
+                        </div>
+                    </article>
+
+                    <!-- 01. MARKER (Unified 7-Icon All-Enemy cmd=970 Skill Icons + Hit-Only + ESP Line) -->
+                    <article class="kv-feat-card" id="cardBeacons">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <span class="marker-num-badge mono">01</span>
+                                <h2 class="kv-feat-title" data-i18n="featMarkerTitle">MARKER · ระบุตำแหน่ง</h2>
+                                <span id="espPositionRiskChip" class="apex-safe-chip">🟢 7 ไอคอนไอดีหลัก · Clean IP ≤0.65Hz</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle Marker">
+                <input type="checkbox" id="toggleMarkerMaster">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc" data-i18n="featMarkerDesc">ระบุตำแหน่งศัตรูทั้งหมดบนหน้าจอด้วยไอคอนสกิล</p>
+
+                        <div class="marker-style-bar">
+                            <span class="marker-style-label mono">ICON STYLE</span>
+                            <span id="markerStyleStatus" class="kv-marker-state marker-status-pill is-off mono">OFF</span>
+                        </div>
+
+                        <div class="kv-chip-group marker-icon-grid" id="kvMarkerChips" role="group" aria-label="Marker icon style">
+                            <button type="button" class="kv-chip marker-icon-pill" data-beacon="iris">Iris</button>
+                            <button type="button" class="kv-chip marker-icon-pill is-selected" data-beacon="moco">Moco</button>
+                            <button type="button" class="kv-chip marker-icon-pill" data-beacon="clu">Clu</button>
+                            <button type="button" class="kv-chip marker-icon-pill" data-beacon="shirou">Shirou</button>
+                            <button type="button" class="kv-chip marker-icon-pill" data-beacon="dreki">Dreki</button>
+                            <button type="button" class="kv-chip marker-icon-pill" data-beacon="ice_wall">Ice Wall</button>
+                            <button type="button" class="kv-chip marker-icon-pill" data-beacon="dreamland">Dream</button>
+                            <button type="button" class="kv-chip marker-icon-pill marker-xray-pill" data-beacon="koda">Koda X-Ray</button>
+                        </div>
+
+                        <div id="kvMocoSub" class="kv-feat-sub hidden">
+                            <div class="kv-sub-row">
+                                <span class="kv-sub-label mono">Hit-Only (ยิงโดนถึงขึ้นมาร์ค)</span>
+                                <label class="kv-switch kv-switch-sm" aria-label="Toggle Marker Hit-Only">
+                  <input type="checkbox" id="toggleMocoHitOnly">
+                  <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+                </label>
+                            </div>
+                            <div class="kv-slider-group">
+                                <div class="kv-slider-head">
+                                    <span class="kv-slider-label">MARKER RANGE (30–110 m · ≤0.65Hz · 0.50–1.10s Delay)</span>
+                                    <span id="valMocoRange" class="kv-slider-val mono">110 m</span>
+                                </div>
+                                <input type="range" id="rangeMocoRange" class="kv-slider" min="30" max="110" step="5" value="110">
+                            </div>
+                        </div>
+
+                        <div id="kvKodaSub" class="kv-feat-sub hidden">
+                            <div class="kv-slider-group">
+                                <div class="kv-slider-head">
+                                    <span class="kv-slider-label">KODA X-RAY RANGE (80–300 m)</span>
+                                    <span id="valKodaRange" class="kv-slider-val mono">200 m</span>
+                                </div>
+                                <input type="range" id="rangeKodaRange" class="kv-slider" min="80" max="300" step="10" value="200">
+                            </div>
+                            <p class="marker-koda-note">🟡 มองทะลุกำแพง (cmd=1068 + 970 · Cooldown ≥90s/ชีวิต · โหมดเสี่ยงโดนดำ — แนะนำใช้ไอดีรอง · แยก Alt IP อัตโนมัติ)</p>
+                        </div>
+
+                        <!-- Unified ESP Line sub-control (independent toggle, Alt IP, 0ms death/match-end clear) -->
+                        <div id="cardEspLine" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+                            <div class="kv-sub-row">
+                                <span class="kv-sub-label">ESP LINE 3D <span style="opacity:.78;font-size:11px;color:#fbbf24">(🟡 Alt IP · โหมดเสี่ยงโดนดำ — แนะนำใช้ไอดีรอง)</span></span>
+                                <label class="kv-switch kv-switch-sm" aria-label="Toggle Esp Line">
+                  <input type="checkbox" id="toggleEspLine">
+                  <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+                </label>
+                            </div>
+                            <div id="espLineControls" class="kv-feat-sliders hidden" style="margin-top:8px">
+                                <div class="kv-slider-group">
+                                    <div class="kv-slider-head">
+                                        <span class="kv-slider-label">MAX TARGETS</span>
+                                        <span id="valEspLineTargets" class="kv-slider-val mono">4</span>
+                                    </div>
+                                    <input type="range" id="rangeEspLineTargets" class="kv-slider" min="1" max="4" step="1" value="4">
+                                </div>
+                                <div class="kv-slider-group">
+                                    <div class="kv-slider-head">
+                                        <span class="kv-slider-label">MAX RANGE</span>
+                                        <span id="valEspLineRange" class="kv-slider-val mono">160 m</span>
+                                    </div>
+                                    <input type="range" id="rangeEspLineRange" class="kv-slider" min="30" max="300" step="5" value="160">
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 02. AIMPOINT (Standing-Still Head Lock · Strict Convex <= 1.00 · 0% Fake Damage · 0% Floor Sink) -->
+                    <article class="kv-feat-card" id="cardAimPoint">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+                                <h2 class="kv-feat-title">2. AIMPOINT — ยืนนิ่งล็อกหัว</h2>
+                                <span class="apex-safe-chip">Strict Convex ≤1.00 · dy=0 · 0% ดาเมจบัค</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle AimPoint">
+                <input type="checkbox" id="toggleAimPoint">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc" data-i18n="featAimPointDesc">ยืนนิ่งแล้วล็อกหัวทันที (OB56 col[53] Strict Convex · hy ≥ 0.00 เสมอ · 0% ตัวจมดิน · 0% ดาเมจบัค)</p>
+
+                        <div class="kv-lock-zone">
+                            <div class="kv-lock-content">
+                                <!-- Interactive Human Silhouette Target Stage (Strict Convex 50..100%) -->
+                                <div class="kv-aim-stage" id="kvAimStage">
+                                    <div class="kv-aim-top">
+                                        <div class="kv-aim-figure-box" id="kvAimFigureBox" role="slider" tabindex="0" aria-label="AimPoint target height" aria-valuemin="50" aria-valuemax="100" aria-valuenow="80">
+                                            <svg id="kvAimSvg" class="kv-aim-svg" viewBox="0 0 120 156" fill="none" aria-hidden="true">
+                        <g class="kv-aim-ticks">
+                          <line x1="8" y1="32" x2="18" y2="32"/>
+                          <line x1="8" y1="51" x2="15" y2="51"/>
+                          <line x1="8" y1="65" x2="18" y2="65"/>
+                          <line x1="8" y1="82" x2="15" y2="82"/>
+                          <line x1="8" y1="114" x2="18" y2="114"/>
+                        </g>
+                        <line class="kv-aim-rail" x1="60" y1="18" x2="60" y2="138"/>
+                        <g class="kv-aim-body">
+                          <ellipse cx="60" cy="34" rx="15" ry="18.5"/>
+                          <path d="M52 51.5V63.5C47 66.5 34 70.5 27.5 76.5C21.5 82 18.5 91 17 109L29 112L33 95.5L36.5 148H83.5L87 95.5L91 112L103 109C101.5 91 98.5 82 92.5 76.5C86 70.5 73 66.5 68 63.5V51.5"/>
+                          <path class="kv-aim-contour" d="M44 76C49 81 55 83 60 83C65 83 71 81 76 76"/>
+                        </g>
+                        <g id="kvAimReticle" class="kv-aim-reticle" transform="translate(0, 64.8)">
+                          <line class="kv-aim-guide" x1="16" y1="0" x2="104" y2="0"/>
+                          <circle class="kv-aim-halo" cx="60" cy="0" r="14"/>
+                          <circle class="kv-aim-ring" cx="60" cy="0" r="9.5"/>
+                          <line class="kv-aim-cross" x1="60" y1="-15" x2="60" y2="-6"/>
+                          <line class="kv-aim-cross" x1="60" y1="6" x2="60" y2="15"/>
+                          <line class="kv-aim-cross" x1="45" y1="0" x2="54" y2="0"/>
+                          <line class="kv-aim-cross" x1="66" y1="0" x2="75" y2="0"/>
+                          <circle class="kv-aim-dot" cx="60" cy="0" r="2.6"/>
+                        </g>
+                      </svg>
+                                        </div>
+
+                                        <div class="kv-aim-info">
+                                            <div class="kv-aim-eyebrow" data-i18n="aimTargetLabel">ตำแหน่งเป้า (STRICT CONVEX)</div>
+                                            <div class="kv-aim-zone-row">
+                                                <span id="kvAimZoneLabel" class="kv-aim-zone">เนียนไอดีหลัก</span>
+                                                <span id="kvAimRiskTag" class="kv-aim-risk-tag is-safe">CLEAN IP</span>
+                                            </div>
+                                            <div id="kvAimPctVal" class="kv-aim-pct mono">80%</div>
+                                            <div class="kv-aim-hint" data-i18n="aimDragHint">ลากบนตัวละครหรือเลือก 3 ระดับด้านล่าง</div>
+                                            <button type="button" id="kvAimAutoBtn" class="kv-aim-auto-btn is-selected">
+                        <span data-i18n="aimGhostShieldBtn">🛡️ GHOST SHIELD · แนะนำสำหรับไอดีหลัก</span>
+                      </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="kv-slider-group kv-aim-slider-wrap">
+                                        <div class="kv-slider-head">
+                                            <span class="kv-slider-label" data-i18n="aimLevelLabel">ระดับเป้า (0.50 – 1.00)</span>
+                                            <span id="valAimHeightShort" class="kv-slider-val mono">80% · GHOST SHIELD</span>
+                                        </div>
+                                        <input type="range" id="rangeAimHeight" class="kv-slider" min="50" max="100" step="1" value="80" aria-label="AimPoint target level">
+                                        <div class="kv-aim-scale">
+                                            <span data-i18n="aimScaleBody">ลำตัว (0.50)</span>
+                                            <span data-i18n="aimScaleNeck">คอ-คาง (0.90)</span>
+                                            <span data-i18n="aimScaleHead">หัวตรง (1.00)</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dedicated Standing-Still Head-Lock 1-Click Preset + 3-Level Presets -->
+                                <div style="margin-bottom:8px">
+                                    <button type="button" id="btnStandHeadlock" class="kv-chip" data-stealth-preset="stand_headlock" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-color:rgba(244,63,94,.55);background:linear-gradient(90deg,rgba(244,63,94,.16),rgba(234,179,8,.10));font-weight:700">
+                    <span data-i18n="standHeadlockBtn">🎯 ยืนนิ่งล็อกหัวแท้ 0.94–0.96 (0% ดาเมจบัค)</span>
+                    <span data-i18n="standHeadlockBadge" class="mono" style="font-size:10.5px;color:#fda4af">ALT POOL · Auto-OFF AimLag</span>
+                  </button>
+                                </div>
+
+                                <!-- 3 Clear Levels (Clean IP <= 0.92 vs Alt IP 0.98/1.00 Strict Convex) -->
+                                <div class="kv-chip-group apex-weight-chips" id="aimWeightGroup" role="group" aria-label="AimPoint 3-Level Presets">
+                                    <button type="button" class="kv-chip" data-weight="ghost_auto" data-i18n="aimChipGhost" style="border-color:rgba(16,185,129,.55)">🟢 เนียนไอดีหลัก (0.70–0.81) · 🛡️ Ghost Shield</button>
+                                    <button type="button" class="kv-chip" data-weight="0.90;0.10">🟡 ล็อกคอ-คาง (0.90)</button>
+                                    <button type="button" class="kv-chip" data-weight="0.92;0.08">🟡 ล็อกคาง (0.92)</button>
+                                    <button type="button" class="kv-chip" data-weight="0.98;0.02">🔴 หัวตรง 0.98 (โหมดเสี่ยงโดนดำ — แนะนำใช้ไอดีรอง)</button>
+                                    <button type="button" class="kv-chip" data-weight="1.00;0.00">🔴 ยืนนิ่งล็อกหัวตรง 1.00 (โหมดเสี่ยงโดนดำ — แนะนำใช้ไอดีรอง)</button>
+                                </div>
+
+                                <div class="kv-sub-rows">
+                                    <div class="kv-sub-row">
+                                        <span class="kv-sub-label mono">hs% governor (ผ่อนอัตโนมัติในโหมดเนียน)</span>
+                                        <label class="kv-switch kv-switch-sm" aria-label="Toggle Dynamic HS% Governor">
+                      <input type="checkbox" id="toggleCombatGovernor" checked>
+                      <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+                    </label>
+                                    </div>
+                                </div>
+                                <p id="aimInGameHint" class="kv-feat-desc" data-i18n="aimInGameHint" style="margin:6px 0 0;font-size:11px;opacity:.84">เนียนไอดีหลัก 0.70–0.81 · ล็อกคอ-คาง 0.90–0.92 · ยืนนิ่งล็อกหัวแท้ 0.94–0.96 · ALT Pool · 0% ดาเมจบัค</p>
+                                <div id="stealthClampBanner" class="hidden" role="status" style="margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:11.5px;line-height:1.45;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.48);color:#fde68a"></div>
+
+                                <!-- Integrated Weapon Lock Picker Drawer inside AimPoint Card -->
+                                <details id="cardWeaponLockPicker" class="wlp-card" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)">
+                                    <summary style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;font-size:12.5px;font-weight:700">
+                                        <span>🎯 เลือกปืนที่ต้องการ AimPoint (รวมชิป I–III)</span>
+                                        <span id="wlpSummaryBadge" class="wlp-summary-pill">ทุกปืน (49 เมต้า)</span>
+                                    </summary>
+                                    <div style="margin-top:10px">
+                                        <div class="wlp-mode-seg" id="wlpModeSeg" role="group" aria-label="โหมดเลือกปืน AimPoint">
+                                            <button type="button" class="wlp-mode-btn is-active" data-wlp-mode="all" aria-pressed="true">
+                        <strong>ทุกปืน (49 เมต้า + ชิป I–III)</strong>
+                        <small>2-Pass Confirmed Delivery กัน UDP drop</small>
+                      </button>
+                                            <button type="button" class="wlp-mode-btn" data-wlp-mode="custom" aria-pressed="false">
+                        <strong>เลือกปืนเอง (เฉพาะปืนที่ติ๊ก)</strong>
+                        <small>ปืนที่ไม่ติ๊กจะไม่ล็อก / ถอดได้ทันที</small>
+                      </button>
+                                        </div>
+                                        <div id="wlpCustomBody" class="wlp-custom-body hidden">
+                                            <div id="wlpPresetBar" class="wlp-preset-bar"></div>
+                                            <div id="wlpCatTabs" class="wlp-cat-tabs" role="tablist" aria-label="หมวดปืน OB56"></div>
+                                            <div class="wlp-search-row">
+                                                <svg class="skin-inline-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                                                <input id="wlpSearchInput" class="identity-input" type="search" placeholder="ค้นหาชื่อปืน (เช่น M590, M1887, MP40, SCAR, M4A1)..." autocomplete="off">
+                                                <button type="button" id="wlpSearchClear" class="skin-inline-search-clear hidden" aria-label="ล้างคำค้นหา">&times;</button>
+                                            </div>
+                                            <div id="wlpWeaponGrid" class="wlp-weapon-grid"></div>
+                                            <div class="wlp-footer-row">
+                                                <span id="wlpSyncBadge" class="skin-sync-badge">ใช้ทุกปืน (49 เมต้า)</span>
+                                                <button type="button" id="wlpSaveBtn" class="wlp-save-btn">บันทึกปืนที่เลือก</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="kv-lock-overlay" role="button" tabindex="-1" aria-hidden="false">
+                                <span class="kv-lock-pill">
+                  <svg class="kv-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span data-i18n="featLockedHint">เปิดสวิตช์ก่อนใช้งาน</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- SNIPER SCOPE BODY-LOCK (Pure S2C cmd=849 type=0 · 0% C2S · Biometric Scope 577 · Body 0.50 / Upper Chest 0.60) -->
+                    <article class="kv-feat-card" id="cardSniperScopeLock">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                                <h2 class="kv-feat-title">สไนล็อกตัวตอนสโคป (SNIPER SCOPE LOCK)</h2>
+                                <span class="apex-safe-chip ssl-badge">Pure S2C · 0% C2S · ล็อกลำตัวตอนเปิดสโคป</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle Sniper Scope Body-Lock">
+                <input type="checkbox" id="toggleSniperScopeLock">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc">ดูด/ล็อกเป้าเข้าลำตัวทันทีที่กดเปิดสโคป (AWM, AWM-Y, M82B, Kar98k, M24, VSK94, M200, Seagull) · รองรับทั้ง FF ธรรมดา &amp; FF MAX · 0% ดาเมจบัค</p>
+
+                        <div class="kv-lock-zone">
+                            <div class="kv-lock-content">
+                                <div class="ssl-section">
+                                    <div class="ssl-section-head">
+                                        <span class="ssl-section-label">จุดล็อกลำตัวตอนเปิดสโคป</span>
+                                        <span id="valSniperLockTarget" class="ssl-pill mono">0.50 · กลางตัว</span>
+                                    </div>
+                                    <div class="kv-chip-group" id="sniperTargetGroup" role="group" aria-label="จุดล็อกลำตัวสไนเปอร์">
+                                        <button type="button" class="kv-chip is-selected" data-sniper-target="body">กลางตัว (แนะนำ · 0.50)</button>
+                                        <button type="button" class="kv-chip" data-sniper-target="upper_chest">อกบน (0.60)</button>
+                                    </div>
+                                </div>
+
+                                <div class="ssl-section">
+                                    <div class="ssl-section-head">
+                                        <span class="ssl-section-label">เลือกปืนสไนเปอร์ (เลือกได้หลายกระบอก)</span>
+                                        <span id="valSniperLockCount" class="ssl-pill mono">ทุกสไนเปอร์</span>
+                                    </div>
+                                    <div class="kv-chip-group ssl-weapon-chips" id="sniperWeaponChips" role="group" aria-label="เลือกปืนสไนเปอร์">
+                                        <button type="button" class="kv-chip is-selected" data-sniper-group="all">ทุกสไนเปอร์ (แนะนำ)</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="awm">AWM</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="m82b">M82B</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="kar98k">Kar98k</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="m24">M24</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="vsk94">VSK94</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="m200">M200</button>
+                                        <button type="button" class="kv-chip" data-sniper-group="seagull">Seagull</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kv-lock-overlay" role="button" tabindex="-1" aria-hidden="false">
+                                <span class="kv-lock-pill">
+                  <svg class="kv-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span data-i18n="featLockedHint">เปิดสวิตช์ก่อนใช้งาน</span>
+                                </span>
+                            </div>
+                        </div>
+                        <p class="ssl-footnote">เปิดสโคปแล้วเป้าดูดเข้าลำตัวอัตโนมัติ · ใช้งานคู่กับล็อกหัวปืนอื่นได้โดยสไนเปอร์ยังคงล็อกลำตัว</p>
+                    </article>
+
+                    <!-- 03. AIM FREEZE / AIMLAG (30ms / 40ms / 45ms · Hard Cap <=45ms · CD 5000-15000ms · 0ms Flush · >45ms Jitter Guard) -->
+                    <article class="kv-feat-card" id="cardAimLag">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>
+                                <h2 class="kv-feat-title">3. AIM FREEZE / AIMLAG</h2>
+                                <span class="apex-safe-chip" style="color:#fbbf24">🟡 Alt IP · โหมดเสี่ยงโดนดำ — แนะนำใช้ไอดีรอง (≤45ms)</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle Aim Freeze">
+                <input type="checkbox" id="toggleAimLagMaster">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc" data-i18n="featAimLagDesc">แช่ศัตรูนิ่งใต้เป้าตอนยิง/สโคป (เนียน 30ms / กลาง 40ms / แรง 45ms · CD 5000–15000ms) · คืนตำแหน่ง 0ms ทันที · Jitter Guard &gt;45ms (0% InvalidHitPos)</p>
+
+                        <div class="kv-lock-zone">
+                            <div class="kv-lock-content">
+                                <div class="kv-chip-group" id="aimLagPresetGroup" role="group" aria-label="Aim Freeze Safe Presets" style="margin-bottom:10px">
+                                    <button type="button" class="kv-chip" data-aimlag-ms="30" data-aimlag-cd="7500">เนียน 30ms</button>
+                                    <button type="button" class="kv-chip is-selected" data-aimlag-ms="40" data-aimlag-cd="5000">กลาง 40ms (แนะนำ)</button>
+                                    <button type="button" class="kv-chip" data-aimlag-ms="45" data-aimlag-cd="5000">แรง 45ms</button>
+                                </div>
+
+                                <div class="kv-sub-rows">
+                                    <div class="kv-sub-row-block" id="blockAimLagFire">
+                                        <div class="kv-sub-row">
+                                            <span class="kv-sub-label mono">when firing (ตอนกดยิง)</span>
+                                            <label class="kv-switch kv-switch-sm" aria-label="Toggle AimLag When Firing">
+                        <input type="checkbox" id="toggleAimLagFire">
+                        <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+                      </label>
+                                        </div>
+                                        <div id="aimLagFireControls" class="kv-sub-sliders hidden">
+                                            <div class="kv-slider-group">
+                                                <div class="kv-slider-head">
+                                                    <span class="kv-slider-label">HOLD (0–45ms · Jitter Guard &gt;45ms)</span>
+                                                    <span id="valAimLagFireMs" class="kv-slider-val mono">40 ms</span>
+                                                </div>
+                                                <input type="range" id="rangeAimLagFireMs" class="kv-slider" min="0" max="45" step="5" value="40">
+                                            </div>
+                                            <div class="kv-slider-group">
+                                                <div class="kv-slider-head">
+                                                    <span class="kv-slider-label">COOLDOWN (5000–15000ms)</span>
+                                                    <span id="valAimLagFireCd" class="kv-slider-val mono">5000 ms</span>
+                                                </div>
+                                                <input type="range" id="rangeAimLagFireCd" class="kv-slider" min="5000" max="15000" step="250" value="5000">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="kv-sub-row-block" id="blockAimLagScope">
+                                        <div class="kv-sub-row">
+                                            <span class="kv-sub-label mono">when scoping (ตอนเล็งสโคป)</span>
+                                            <label class="kv-switch kv-switch-sm" aria-label="Toggle AimLag When Scoping">
+                        <input type="checkbox" id="toggleAimLagScope">
+                        <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+                      </label>
+                                        </div>
+                                        <div id="aimLagScopeControls" class="kv-sub-sliders hidden">
+                                            <div class="kv-slider-group">
+                                                <div class="kv-slider-head">
+                                                    <span class="kv-slider-label">HOLD (0–45ms · Jitter Guard &gt;45ms)</span>
+                                                    <span id="valAimLagScopeMs" class="kv-slider-val mono">40 ms</span>
+                                                </div>
+                                                <input type="range" id="rangeAimLagScopeMs" class="kv-slider" min="0" max="45" step="5" value="40">
+                                            </div>
+                                            <div class="kv-slider-group">
+                                                <div class="kv-slider-head">
+                                                    <span class="kv-slider-label">COOLDOWN (5000–15000ms)</span>
+                                                    <span id="valAimLagScopeCd" class="kv-slider-val mono">5000 ms</span>
+                                                </div>
+                                                <input type="range" id="rangeAimLagScopeCd" class="kv-slider" min="5000" max="15000" step="250" value="5000">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kv-lock-overlay" role="button" tabindex="-1" aria-hidden="false">
+                                <span class="kv-lock-pill">
+                  <svg class="kv-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span data-i18n="featLockedHint">เปิดสวิตช์ก่อนใช้งาน</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04. FAST REVIVE (Honest ARM64 RE Proof — Read-Only, NO Fake Toggle!) -->
+                    <article class="kv-feat-card" id="cardFastRevive" style="opacity:.92;border:1px dashed rgba(245,158,11,.38)">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+                                <h2 class="kv-feat-title">4. FAST REVIVE (ชุบไว)</h2>
+                            </div>
+                            <span id="fastReviveStatusPill" class="kv-risk-pill t-badge-amber" style="font-size:10.5px;white-space:nowrap">Server-Authoritative</span>
+                        </div>
+                        <p class="kv-feat-desc" id="fastReviveDesc" style="margin-bottom:6px"><strong>Server-Authoritative — ไม่รองรับ S2C เพื่อกันแบน</strong></p>
+                        <p class="kv-feat-desc" style="font-size:11.5px;opacity:.78;margin-bottom:0">ผลวิเคราะห์ ARM64 ยืนยันว่าเซิร์ฟเวอร์ Garena จับเวลาชุบ 100% (<code class="mono">RequestRescureTarget / SyncBeRescured</code>) ไม่มีปุ่มหลอกและไม่แก้ C2S (<code class="mono">uplink_modified = 0</code>) เพื่อความปลอดภัยไอดีสูงสุด</p>
+                    </article>
+
+                    <!-- 05. BODY-TO-HEAD (Per-Flow B2H Live · dy=0.00m · 0% Lock · ALT Pool) -->
+                    <article class="kv-feat-card" id="cardHeadshotHalal" data-ob49-card="headshot_halal">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                                <h2 class="kv-feat-title">5. ยิงตัวขึ้นหัว (BODY-TO-HEAD)</h2>
+                                <span class="apex-safe-chip">🟢 ยิงตัวโดนหัว Live · 0% ตัวจม · ALT Pool</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle Body-to-Head">
+                <input type="checkbox" id="toggleHeadshotHalal" data-ob49-toggle="headshot_halal">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc" data-i18n="featHeadshotHalalDesc">ยิงตัวโดนหัว Live (0% จมดิน · 0% ล็อกเป้า · ALT Pool) · ครบทุกปืน AR/SMG/SG/Sniper · สลับนัดเหลือง Body-Mix ลด Risk แบนและติดดำ</p>
+
+                        <div class="kv-lock-zone">
+                            <div class="kv-lock-content">
+                                <div class="kv-chip-group" id="halalStrengthGroup" role="group" aria-label="Body-to-Head Strength" style="margin-bottom:10px">
+                                    <button type="button" class="kv-chip" data-halal-strength="legit">เนียน (60% HS · Body-Mix)</button>
+                                    <button type="button" class="kv-chip is-selected" data-halal-strength="balanced">แนะนำ (78% HS · Body-Mix)</button>
+                                    <button type="button" class="kv-chip" data-halal-strength="strong">คมจัด (100% HS)</button>
+                                </div>
+                                <div class="kv-sub-rows">
+                                    <div class="kv-sub-row">
+                                        <span class="kv-sub-label">Body-Mix กันดำ <span style="opacity:.72;font-size:11px">(สลับนัดเหลืองธรรมชาติ ~20–25%)</span></span>
+                                        <label class="kv-switch kv-switch-sm" aria-label="Toggle Body-Mix Cadence">
+                      <input type="checkbox" id="toggleHalalBodyMix" checked>
+                      <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+                    </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kv-lock-overlay" role="button" tabindex="-1" aria-hidden="false">
+                                <span class="kv-lock-pill">
+                  <svg class="kv-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span data-i18n="featLockedHint">เปิดสวิตช์ก่อนใช้งาน</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 06. MOD SKIN (Pure S2C Clothes/Outfit/Collection · 0% C2S · 0% Stat Buffs) -->
+                    <article class="kv-feat-card" id="cardKvModSkin">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46L16 2 12 5 8 2 3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                <h2 class="kv-feat-title">6. MOD SKIN (PURE S2C)</h2>
+                                <span class="apex-safe-chip">🟢 ไอดีหลัก · 0% C2S · ชุดล้วน</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle Mod Skin">
+                <input type="checkbox" id="kvQuickModSkinToggle">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc" data-i18n="featModSkinDesc">เปลี่ยนชุด/คอลเลกชัน Pure S2C (cmd=3537 · 0% C2S · 0% บัฟปืน · ไม่แตะ col[118])</p>
+                        <div class="kv-lock-zone">
+                            <div class="kv-lock-content">
+                                <div id="modSkinEmptyCta" class="modskin-empty-cta hidden">
+                                    <span>ยังไม่ได้เลือกชุด (ใส่ชุดเดิมในไอดี)</span>
+                                    <button type="button" class="modskin-empty-cta-btn" data-jump-tab="modskin">ไปเลือกชุดเอง &rarr;</button>
+                                </div>
+                                <button type="button" class="kv-sub-row kv-tune-trigger" data-jump-tab="modskin">
+                  <span class="kv-sub-label" data-i18n="openSkinStudioLabel">ไปเลือกชุดเอง (11,826+ ไอคอน OB56)</span>
+                  <svg class="kv-tune-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </button>
+                            </div>
+                            <div class="kv-lock-overlay" role="button" tabindex="-1" aria-hidden="false">
+                                <span class="kv-lock-pill">
+                  <svg class="kv-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span data-i18n="featLockedHint">เปิดสวิตช์ก่อนใช้งาน</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 07. CUSTOM IN-GAME HUD BANNER / TOAST TEXT (Pure S2C cmd=1595 · 0% C2S · 🟢 SAFE) -->
+                    <article class="kv-feat-card" id="cardHudBanner">
+                        <div class="kv-feat-head">
+                            <div class="kv-feat-title-wrap">
+                                <svg class="kv-feat-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+                                <h2 class="kv-feat-title">7. ข้อความขึ้นหน้าจอ (CUSTOM HUD TEXT)</h2>
+                                <span class="apex-safe-chip">🟢 ไอดีหลัก · 0% C2S · Pure S2C</span>
+                            </div>
+                            <label class="kv-switch" aria-label="Toggle Custom HUD Text">
+                <input type="checkbox" id="toggleHudBanner">
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <p class="kv-feat-desc">พิมพ์ข้อความ 2 สีกรอบมุมขาวตัวใหญ่กลางจอ Free Fire (ไทย/อังกฤษ · OB56 cmd=1538 · ไม่แตะ C2S)</p>
+
+                        <div class="hb-stage" id="hudBannerPreviewWrap" aria-label="Live In-Game HUD Preview">
+                            <div class="hb-stage-bar">
+                                <span class="hb-stage-title"><span class="hb-live-dot" aria-hidden="true"></span>LIVE HUD PREVIEW</span>
+                                <span id="hudBannerModeBadge" class="hb-stage-badge mono">ALWAYS · 1.4s</span>
+                            </div>
+                            <div class="hb-toast-box">
+                                <span class="hb-corner-tl" aria-hidden="true"></span>
+                                <span class="hb-corner-tr" aria-hidden="true"></span>
+                                <span class="hb-corner-bl" aria-hidden="true"></span>
+                                <span class="hb-corner-br" aria-hidden="true"></span>
+                                <span class="hb-preview-text"><span id="hudBannerPrev1" style="color:#FF2222">ZENX</span><span id="hudBannerPrev2" style="color:#FFFFFF">STORE</span></span>
+                            </div>
+                        </div>
+
+                        <div class="kv-lock-zone">
+                            <div class="kv-lock-content">
+                                <div class="hb-presets" role="group" aria-label="ZENX Quick Presets">
+                                    <span class="hb-presets-label">เทมเพลตด่วน</span>
+                                    <button type="button" class="hb-preset-chip is-active" data-hb-preset="zenx_store" data-p-t1="ZENX" data-p-t2="STORE" data-p-c1="#FF2222" data-p-c2="#FFFFFF">ZENX STORE</button>
+                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_vip" data-p-t1="ZENX" data-p-t2="VIP" data-p-c1="#FFD700" data-p-c2="#FFFFFF">ZENX VIP</button>
+                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_pro" data-p-t1="ZENX" data-p-t2="PRO" data-p-c1="#00E5FF" data-p-c2="#FFFFFF">ZENX PRO</button>
+                                    <button type="button" class="hb-preset-chip" data-hb-preset="zenx_th" data-p-t1="ZENX" data-p-t2="TH" data-p-c1="#FFFFFF" data-p-c2="#FF2222">ZENX TH</button>
+                                </div>
+
+                                <div class="hb-composer-grid">
+                                    <div class="hb-seg-panel">
+                                        <div class="hb-seg-head">
+                                            <label class="hb-field-label" for="hudBannerText1">ข้อความส่วนที่ 1</label>
+                                            <span id="hudBannerCount1" class="hb-char-count mono">0/64</span>
+                                        </div>
+                                        <div class="hb-input-shell">
+                                            <input type="text" id="hudBannerText1" class="hb-text-input" maxlength="64" placeholder="เช่น ZENX หรือ ข้อความไทย" autocomplete="off">
+                                            <label class="hb-color-trigger" title="เลือกสีส่วนที่ 1">
+                        <span class="hb-color-dot" id="hudBannerDot1" style="background:#FF2222"></span>
+                        <span class="hb-color-hex mono" id="hudBannerHex1">#FF2222</span>
+                        <input type="color" id="hudBannerColor1" class="hb-color-native" value="#FF2222" aria-label="เลือกสีส่วนที่ 1">
+                      </label>
+                                        </div>
+                                        <div class="hb-color-chips" data-hb-group="1">
+                                            <button type="button" class="hb-swatch is-active" data-hb-target="1" data-hb-color="#FF2222" style="--sw:#FF2222" title="แดง #FF2222"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="1" data-hb-color="#FFFFFF" style="--sw:#FFFFFF" title="ขาว #FFFFFF"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="1" data-hb-color="#FFD700" style="--sw:#FFD700" title="ทอง #FFD700"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="1" data-hb-color="#00E5FF" style="--sw:#00E5FF" title="ฟ้า #00E5FF"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="1" data-hb-color="#00FF88" style="--sw:#00FF88" title="เขียว #00FF88"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="1" data-hb-color="#C084FC" style="--sw:#C084FC" title="ม่วง #C084FC"></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="hb-seg-panel">
+                                        <div class="hb-seg-head">
+                                            <label class="hb-field-label" for="hudBannerText2">ข้อความส่วนที่ 2 · สีเสริม</label>
+                                            <span id="hudBannerCount2" class="hb-char-count mono">0/64</span>
+                                        </div>
+                                        <div class="hb-input-shell">
+                                            <input type="text" id="hudBannerText2" class="hb-text-input" maxlength="64" placeholder="เช่น STORE (ปล่อยว่างได้)" autocomplete="off">
+                                            <label class="hb-color-trigger" title="เลือกสีส่วนที่ 2">
+                        <span class="hb-color-dot" id="hudBannerDot2" style="background:#FFFFFF"></span>
+                        <span class="hb-color-hex mono" id="hudBannerHex2">#FFFFFF</span>
+                        <input type="color" id="hudBannerColor2" class="hb-color-native" value="#FFFFFF" aria-label="เลือกสีส่วนที่ 2">
+                      </label>
+                                        </div>
+                                        <div class="hb-color-chips" data-hb-group="2">
+                                            <button type="button" class="hb-swatch" data-hb-target="2" data-hb-color="#FF2222" style="--sw:#FF2222" title="แดง #FF2222"></button>
+                                            <button type="button" class="hb-swatch is-active" data-hb-target="2" data-hb-color="#FFFFFF" style="--sw:#FFFFFF" title="ขาว #FFFFFF"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="2" data-hb-color="#FFD700" style="--sw:#FFD700" title="ทอง #FFD700"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="2" data-hb-color="#00E5FF" style="--sw:#00E5FF" title="ฟ้า #00E5FF"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="2" data-hb-color="#00FF88" style="--sw:#00FF88" title="เขียว #00FF88"></button>
+                                            <button type="button" class="hb-swatch" data-hb-target="2" data-hb-color="#C084FC" style="--sw:#C084FC" title="ม่วง #C084FC"></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="hb-style-panel">
+                                    <div class="hb-style-head">
+                                        <span class="hb-field-label">สไตล์กรอบในเกม</span>
+                                        <button type="button" id="btnHudBannerBold" class="hb-bold-toggle is-selected" aria-pressed="true">ตัวหนา [B]</button>
+                                    </div>
+                                    <div class="kv-chip-group" id="hudBannerStyleGroup" role="group" aria-label="HUD Banner Frame Style">
+                                        <button type="button" class="kv-chip is-selected" data-hb-style="popup">กรอบมุมขาว · ตัวใหญ่ (แนะนำ)</button>
+                                        <button type="button" class="kv-chip" data-hb-style="tween">กรอบแถบเหลือง</button>
+                                    </div>
+                                    <p class="hb-size-note">กรอบมุมขาว (cmd=1538 · UIHudPopupView) ตัวใหญ่เหมือนตัวอย่าง · โหมดตลอดเวลารีเฟรชทุก 1.4 วิ ไม่มีอักขระเกิน</p>
+                                </div>
+
+                                <div class="hb-delivery-panel">
+                                    <div class="kv-chip-group" id="hudBannerModeGroup" role="group" aria-label="HUD Banner Mode">
+                                        <button type="button" class="kv-chip is-selected" data-hb-mode="always">แสดงตลอดเวลา</button>
+                                        <button type="button" class="kv-chip" data-hb-mode="repeat">วนซ้ำตามเวลา</button>
+                                        <button type="button" class="kv-chip" data-hb-mode="once">1 ครั้งตอนเข้าแมตช์</button>
+                                    </div>
+                                    <div class="hb-interval-wrap hidden" id="hudBannerIntervalWrap">
+                                        <div class="hb-interval-head">
+                                            <span class="kv-sub-label">แสดงซ้ำทุก</span>
+                                            <strong class="hb-iv-pill mono" id="hudBannerIntervalVal">10 วิ</strong>
+                                        </div>
+                                        <input type="range" class="kv-slider" id="hudBannerInterval" min="3" max="60" step="1" value="10">
+                                    </div>
+                                </div>
+
+                                <div class="hb-action-bar">
+                                    <button type="button" id="btnHudBannerSendNow" class="hb-send-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <span>บันทึก &amp; ส่งขึ้นจอทันที</span>
+                  </button>
+                                    <span id="hudBannerStatus" class="hb-status-note mono"></span>
+                                </div>
+                            </div>
+                            <div class="kv-lock-overlay" role="button" tabindex="-1" aria-hidden="false">
+                                <span class="kv-lock-pill">
+                  <svg class="kv-lock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  <span data-i18n="featLockedHint">เปิดสวิตช์ก่อนใช้งาน</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: MOD SKIN ==================== -->
+            <section class="tab-pane" id="paneModSkin" data-pane="modskin">
+
+                <button type="button" class="kv-back-pill" data-jump-tab="features">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span data-i18n="backToFeatures">กลับหน้าฟีเจอร์</span>
+        </button>
+
+                <div class="info-banner">
+                    <svg class="icon" style="margin-top:1px;color:var(--ac-bright)" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg>
+                    <div>
+                        <span data-i18n="modSkinBanner">เลือกมิกซ์แอนด์แมตช์เองทีละชิ้นจากรูปจริง 11,826+ ไอคอน OB56 (ชุด · หมัด · สกินปืน Visual-Only 0% ดาเมจบัค) — คลิกแล้วซิงก์เข้าเกมทันที</span>
+                    </div>
+                </div>
+
+                <div class="skin-cta-row">
+                    <button type="button" id="ob49ApplySkinNowBtn" class="skin-apply-cta">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>ใช้ชุดที่เลือกในเกมทันที</span>
+          </button>
+                    <button type="button" id="ob49ClearLoadoutBtn" class="skin-clear-btn">ล้างชุดทั้งหมด</button>
+                </div>
+
+                <div class="skin-sync-status-row">
+                    <span id="ob49SkinSyncBadge" class="skin-sync-badge is-empty">ยังไม่ได้เลือกชุด · ใส่ชุดเดิมในไอดี (ไม่ยัดชุดอัตโนมัติ)</span>
+                    <label class="skin-autosync-pill" title="ซิงก์เข้าเกมอัตโนมัติทุกครั้งที่คลิกเลือกหรือถอดชิ้นชุด">
+            <span>Auto-Sync</span>
+            <label class="t-switch" aria-label="เปิดหรือปิด Auto-Sync ชุด">
+              <input type="checkbox" id="ob49SkinAutoSyncToggle" checked>
+              <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+            </label>
+                    </label>
+                </div>
+
+                <div class="skin-split-bar">
+                    <div class="skin-split-card is-safe">
+                        <div>
+                            <div class="skin-split-title">
+                                <span>ชุดเสื้อผ้า &amp; อวตาร</span>
+                                <span class="ob49-pill-live">ปลอดภัย 100%</span>
+                            </div>
+                            <div class="skin-split-sub">Pure S2C cmd=3537 · ไม่มีสเตตัสปืน · ส่งแบบ One-Shot</div>
+                        </div>
+                        <label class="t-switch" aria-label="เปิดหรือปิดม็อดชุดเสื้อผ้า">
+              <input type="checkbox" id="ob49SkinClothesToggle" checked>
+              <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+            </label>
+                    </div>
+                    <div class="skin-split-card is-safe">
+                        <div>
+                            <div class="skin-split-title">
+                                <span>สกินหมัด (Fist)</span>
+                                <span class="ob49-pill-live">🟢 SAFE · 0% บัฟ</span>
+                            </div>
+                            <div class="skin-split-sub">Pure S2C cmd=469 + 3543 · เลือกได้ 1 ลาย · เปิดแยกอิสระได้</div>
+                        </div>
+                        <label class="t-switch" aria-label="เปิดหรือปิดสกินหมัด">
+              <input type="checkbox" id="ob49SkinFistToggle">
+              <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+            </label>
+                    </div>
+                    <div class="skin-split-card is-visual">
+                        <div>
+                            <div class="skin-split-title">
+                                <span>สกินปืน (Weapon)</span>
+                                <span class="ob49-pill-visual">Visual-Only · 0% ดาเมจบัค</span>
+                            </div>
+                            <div class="skin-split-sub">OB56 cmd=849 type=3/4 + cmd=469 · สูงสุด 12 กระบอก (1 สกินต่อรุ่น)</div>
+                        </div>
+                        <label class="t-switch" aria-label="เปิดหรือปิดสกินปืน">
+              <input type="checkbox" id="ob49SkinWeaponToggle">
+              <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+            </label>
+                    </div>
+                </div>
+
+                <div id="ob49SkinLoadoutStrip" class="skin-loadout-visual"></div>
+
+                <div id="ob49SkinWeaponStrip" class="skin-weapon-strip hidden"></div>
+
+                <div id="ob49FullCatalogBanner" class="skin-full-banner hidden"></div>
+
+                <div id="ob49SkinCatTabs" class="skin-cat-tabs-bar" role="tablist" aria-label="หมวดหมู่ Mod Skin">
+                    <button type="button" class="skin-cat-tab is-active" data-skin-tab="all" role="tab" aria-selected="true">ทั้งหมด</button>
+                    <button type="button" class="skin-cat-tab" data-skin-tab="fist" role="tab" aria-selected="false">หมัด (Fist)</button>
+                    <button type="button" class="skin-cat-tab" data-skin-tab="weapon" role="tab" aria-selected="false">สกินปืน (Weapon)</button>
+                    <button type="button" class="skin-cat-tab" data-skin-tab="clothes" role="tab" aria-selected="false">ชุด &amp; โปรไฟล์</button>
+                </div>
+
+                <div class="skin-inline-search-row">
+                    <svg class="skin-inline-search-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input id="ob49SkinInlineSearch" class="identity-input" type="search" placeholder="ค้นหาทั้งคลังสกิน OB56 (เช่น M1887, MP40, Cobra, Drachen, ซากุระ, 907300004)..." autocomplete="off">
+                    <button type="button" id="ob49SkinInlineSearchClear" class="skin-inline-search-clear hidden" aria-label="ล้างคำค้นหา">&times;</button>
+                </div>
+
+                <div id="ob49SkinGalleryHost" class="skin-gallery-sections"></div>
+                <div id="ob49FullPresetsHost"></div>
+
+                <article class="t-card feature-card" id="cardModSkin">
+                    <div class="feature-head">
+                        <div class="feature-head-left">
+                            <div class="step-badge">06</div>
+                            <div class="feature-title-stack">
+                                <h2 class="feature-name">MOD SKIN</h2>
+                                <div class="feature-meta-row">
+                                    <span class="t-badge t-badge-emerald">Pure S2C · cmd=3537 (ชุด/อวตาร ปลอดภัย 100%)</span>
+                                    <span class="t-badge t-badge-emerald">Happ 100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="t-switch" aria-label="Toggle ModSkin">
+              <input type="checkbox" id="toggleModSkin">
+              <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+            </label>
+                    </div>
+
+                    <p class="feature-desc">เปลี่ยนชุดตัวละครและอวตาร (<code class="mono">Pure S2C · cmd=3537</code> ปลอดภัย 100% ไม่มีบัฟสเตตัส) แบบ One-Shot สูงสุด 1 ครั้งต่อแมตช์</p>
+                    <hr class="t-divider">
+
+                    <div class="inset-box" style="margin-bottom:10px">
+                        <div class="inset-row">
+                            <div>
+                                <div class="inset-title">สกินชุดตัวละคร (Clothes) <span class="t-badge t-badge-emerald" style="margin-left:6px">SAFE · 0 STAT BUFF</span></div>
+                                <div class="inset-sub">เปลี่ยนชุดอย่างเดียว (cmd=3537) ไม่มีผลต่อค่าสเตตัสปืน</div>
+                            </div>
+                            <label class="t-switch" aria-label="Toggle Clothes Skin">
+                <input type="checkbox" id="toggleModSkinClothes" checked>
+                <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+              </label>
+                        </div>
+                        <div class="inset-row" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06)">
+                            <div>
+                                <div class="inset-title">สกินหมัด (Fist Skin) <span class="t-badge t-badge-emerald" style="margin-left:6px">🟢 SAFE · 0 STAT BUFF</span></div>
+                                <div class="inset-sub">Pure S2C cmd=469 + 3543 · เปิด-ปิดแยกอิสระได้</div>
+                            </div>
+                            <label class="t-switch" aria-label="Toggle Fist Skin">
+                <input type="checkbox" id="toggleModSkinFist">
+                <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+              </label>
+                        </div>
+                        <div class="inset-row" style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06)">
+                            <div>
+                                <div class="inset-title">สกินปืน (Multi-Weapon) <span class="t-badge t-badge-emerald" style="margin-left:6px">Visual-Only · 0% ดาเมจบัค</span></div>
+                                <div class="inset-sub">OB56 cmd=849 type=3/4 ปิดบัฟสเตตัสก่อนส่ง cmd=469 (สูงสุด 12 ปืน)</div>
+                            </div>
+                            <label class="t-switch" aria-label="Toggle Weapon Skin">
+                <input type="checkbox" id="toggleModSkinWeapon">
+                <span class="t-switch-track"><span class="t-switch-thumb"></span></span>
+              </label>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-head">
+                            <span class="control-k">ACTIVE LOADOUT</span>
+                            <span id="stateModSkin" class="control-state-tag">OFF</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                            <span id="modSkinActivePill" class="equipped-pill">
+                <span id="modSkinActiveLabel">ยังไม่ได้เลือกชุด</span>
+                            <button type="button" id="clearModSkinPillBtn" class="equipped-pill-clear" title="ล้างรหัสทั้งหมด" aria-label="ล้างรหัสทั้งหมด">&times;</button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-head">
+                            <span class="control-k">OB56 UNIVERSAL PRESETS</span>
+                            <span class="control-k" style="color:var(--tx-muted)">TAP TO FILL</span>
+                        </div>
+                        <div class="preset-grid" id="modSkinPresetGroup">
+                            <button type="button" class="preset-card" data-preset="samurai_oni" data-cloth="211000016,203000156,204000092,205000068">
+                <div class="preset-card-top">
+                  <span class="preset-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg></span>
+                  <span class="preset-check"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                </div>
+                <div class="preset-card-name">Samurai Oni Set</div>
+                <div class="preset-card-meta">4 Cloth · Pure S2C</div>
+              </button>
+
+                            <button type="button" class="preset-card" data-preset="unisex_cyber" data-cloth="211000051,203000247,204000141,205000117">
+                <div class="preset-card-top">
+                  <span class="preset-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2 12 5 8 2 3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
+                  <span class="preset-check"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                </div>
+                <div class="preset-card-name">Unisex Set 18</div>
+                <div class="preset-card-meta">4 Cloth · Pure S2C</div>
+              </button>
+
+                            <button type="button" class="preset-card" data-preset="unisex_street" data-cloth="211000052,203000248,204000142,205000118">
+                <div class="preset-card-top">
+                  <span class="preset-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.38 3.46L16 2 12 5 8 2 3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span>
+                  <span class="preset-check"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                </div>
+                <div class="preset-card-name">Unisex Set 19</div>
+                <div class="preset-card-meta">4 Cloth · Pure S2C</div>
+              </button>
+
+                            <button type="button" class="preset-card" data-preset="unisex_elite" data-cloth="211000847,211000908,203000998,204000673,205000614">
+                <div class="preset-card-top">
+                  <span class="preset-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg></span>
+                  <span class="preset-check"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                </div>
+                <div class="preset-card-name">Unisex Set 554</div>
+                <div class="preset-card-meta">5 Cloth · Pure S2C</div>
+              </button>
+
+                            <button type="button" class="preset-card" data-preset="classic_male" data-cloth="211000032,203000210,204000123,205000105">
+                <div class="preset-card-top">
+                  <span class="preset-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg></span>
+                  <span class="preset-check"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                </div>
+                <div class="preset-card-name">Classic Set 1</div>
+                <div class="preset-card-meta">4 Cloth · Pure S2C</div>
+              </button>
+
+                            <button type="button" class="preset-card" data-preset="clear" data-cloth="">
+                <div class="preset-card-top">
+                  <span class="preset-icon-box"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span>
+                  <span class="preset-check"><svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                </div>
+                <div class="preset-card-name">ล้างรหัสทั้งหมด</div>
+                <div class="preset-card-meta">Reset Cloth</div>
+              </button>
+                        </div>
+                    </div>
+
+                    <hr class="t-divider">
+
+                    <div class="field">
+                        <label class="meta-label" for="inputClothIds">CLOTH IDS (คั่นด้วยลูกน้ำ)</label>
+                        <div class="t-input-box">
+                            <input id="inputClothIds" class="t-input mono" type="text" placeholder="211000016, 203000156, 204000092, 205000068" spellcheck="false">
+                        </div>
+                    </div>
+
+                    <button type="button" id="saveModSkinBtn" class="btn btn-primary btn-lg btn-full">
+            <span>บันทึก MOD SKIN</span>
+          </button>
+                </article>
+            </section>
+
+            <!-- ==================== TAB 4: MANAGE (Minimal Vault Manage) ==================== -->
+            <section class="tab-pane kv-manage-pane" id="paneLicense" data-pane="license">
+                <div class="kv-manage-top">
+                    <!-- Card 1: Changelog -->
+                    <button type="button" id="kvChangelogBtn" class="kv-manage-card kv-changelog-card" aria-haspopup="dialog">
+            <div class="kv-manage-card-head">
+              <span class="kv-manage-card-title" data-i18n="changelogTitle">บันทึกการอัปเดต</span>
+            </div>
+            <p class="kv-changelog-preview" data-i18n="changelogPreview">รองรับทั้ง Free Fire ธรรมดา &amp; FF MAX (Auto-Detect) — Dual-Table 146 คอลัมน์อัตโนมัติ (0% ดาเมจบัค · 0% ตัวจม · 7+1 Markers · ModSkin Pure S2C)</p>
+          </button>
+
+                    <!-- Card 2: Setup Guide (Steps + Servers/Happ + Key & Game Accounts) -->
+                    <button type="button" id="kvSetupGuideBtn" class="kv-manage-row-card" aria-haspopup="dialog">
+            <span class="kv-manage-row-left">
+              <span class="kv-manage-ic-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11a3 3 0 0 1 3 3v16a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5v-12z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H13a3 3 0 0 0-3 3v16a2 2 0 0 1 2-2h7.5a2.5 2.5 0 0 0 2.5-2.5v-12z"/></svg>
+              </span>
+              <span class="kv-manage-row-label" data-i18n="setupGuideTitle">คู่มือการตั้งค่า</span>
+            </span>
+            <svg class="kv-manage-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+                    <!-- Card 2.2: Support / Telegram Group (bound dynamically from support_url) -->
+                    <a id="kvTelegramBtn" class="kv-manage-row-card kv-telegram-card hidden" href="#" target="_blank" rel="noopener noreferrer">
+            <span class="kv-manage-row-left">
+              <span class="kv-manage-ic-circle is-telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 4.3a1.2 1.2 0 0 0-1.26-.17L3.1 10.97a1.1 1.1 0 0 0 .08 2.06l4.28 1.38 1.65 5.04a.95.95 0 0 0 1.57.39l2.48-2.37 4.27 3.12a1.2 1.2 0 0 0 1.88-.72l2.46-14.2a1.2 1.2 0 0 0-.57-1.37zm-3.28 3.18-7.55 6.84a.75.75 0 0 0-.23.43l-.43 2.66-.94-2.96a.72.72 0 0 1 .33-.85l8.48-5.38c.34-.21.65.18.34.26z"/></svg>
+              </span>
+              <span class="kv-manage-row-text">
+                <span class="kv-manage-row-label" data-i18n="telegramTitle">Telegram</span>
+                <span class="kv-manage-row-sub" data-i18n="telegramSub">เข้าร่วมกลุ่มแจ้งข่าวและติดต่อแอดมิน</span>
+              </span>
+            </span>
+            <svg class="kv-manage-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+
+                    <!-- Card 2.5: HWID Lock Device Binding Status -->
+                    <div id="hwidLockStatusCard" class="kv-manage-card" style="text-align:left;cursor:default">
+                        <div class="kv-manage-card-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                            <span class="kv-manage-card-title">สถานะการผูกเครื่อง (HWID Lock)</span>
+                            <span id="hwidLockBadge" class="t-badge t-badge-bright mono" style="font-size:11px">ยังไม่ผูกเครื่อง</span>
+                        </div>
+                        <div id="hwidLockDeviceList" class="mono" style="font-size:12px;line-height:1.55;opacity:0.9;display:flex;flex-direction:column;gap:4px">
+                            <div>Happ: ยังไม่ผูกเครื่อง (ผูกอัตโนมัติเมื่อเปิดลิงก์ในแอป Happ)</div>
+                            <div>Web: กำลังตรวจสอบ...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kv-manage-bottom">
+                    <!-- Card 3: Sign Out -->
+                    <button type="button" id="detailLogoutBtn" class="kv-manage-row-card kv-logout-card">
+            <span class="kv-manage-row-left">
+              <span class="kv-manage-ic-circle is-danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </span>
+              <span class="kv-manage-row-label" data-i18n="signOutLabel">ออกจากระบบ</span>
+            </span>
+            <svg class="kv-manage-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating 3-Tab Minimal Pill Dock -->
+        <nav class="app-bottom-nav kv-dock" aria-label="เมนูหลัก">
+            <button type="button" class="nav-tab-btn kv-dock-btn is-active" data-tab="home">
+        <svg class="kv-dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a8 8 0 0 0-8 8c0 2.7 1.3 5 3.3 6.4V20a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1v-2.6c2-1.4 3.3-3.7 3.3-6.4a8 8 0 0 0-8-8z"/>
+          <circle cx="9.2" cy="11.5" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="11.5" r="1.4" fill="currentColor" stroke="none"/>
+          <path d="M10 18v3M14 18v3"/>
+        </svg>
+        <span class="kv-dock-label" data-i18n="navHome">หน้าแรก</span>
+      </button>
+
+            <button type="button" class="nav-tab-btn kv-dock-btn" data-tab="features">
+        <svg class="kv-dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+          <circle cx="9" cy="6" r="2" fill="currentColor"/>
+          <circle cx="15" cy="12" r="2" fill="currentColor"/>
+          <circle cx="11" cy="18" r="2" fill="currentColor"/>
+        </svg>
+        <span class="kv-dock-label" data-i18n="navFeatures">ฟีเจอร์</span>
+      </button>
+
+            <button type="button" class="nav-tab-btn kv-dock-btn" data-tab="license">
+        <svg class="kv-dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span class="kv-dock-label" data-i18n="navLicense">จัดการ</span>
+      </button>
+        </nav>
+    </div>
+
+    <!-- Minimal Vault Changelog Modal -->
+    <div id="kvChangelogModal" class="kv-sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="kvChangelogModalTitle">
+        <div class="kv-sheet-panel">
+            <div class="kv-sheet-head">
+                <h3 id="kvChangelogModalTitle" class="kv-sheet-title" data-i18n="changelogTitle">บันทึกการอัปเดต</h3>
+                <button type="button" class="kv-sheet-close" data-close-modal="kvChangelogModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="kv-sheet-body">
+                <div class="kv-log-entry">
+                    <div class="kv-log-ver mono">OB56 v2.1 · LATEST</div>
+                    <ul class="kv-log-list" data-i18n="changelogV21List">
+                        <li>ปรับโฉมหน้าล็อกอิน, หน้าแรก, หน้าฟีเจอร์ และหน้าจัดการเป็นธีม Minimal Vault โทนดำ Obsidian &amp; เงิน Platinum ตามโลโก้ ZENX</li>
+                        <li>รวม Aim Lag (when firing / when scoping) และ Marker Type (Moco / Koda) ไว้ในการ์ดเดียวพร้อมสไลเดอร์ปรับระยะและดีเลย์สด</li>
+                        <li>รองรับสลับภาษา TH ↔ EN ทั้งระบบผ่านปุ่มมุมขวาบน และแสดง HWID + เวลานับถอยหลังสด</li>
+                    </ul>
+                </div>
+                <div class="kv-log-entry">
+                    <div class="kv-log-ver mono">OB56 v2.0</div>
+                    <ul class="kv-log-list" data-i18n="changelogV20List">
+                        <li>ระบบ Ghost Shield + Dynamic HS% Governor ลดความเสี่ยงไอดีหลักอัตโนมัติ (0% ตัวจม · 0% Uplink Mod)</li>
+                        <li>รองรับ Split-Tunnel Routing ในแอป Happ (ล็อกอิน Garena ผ่านเน็ตบ้านจริง) และ Auto-Bind สูงสุด 5 UID</li>
+                        <li>คลัง ModSkin OB56 ครบหมวดชุดอวตารและเสื้อผ้า (Pure S2C), ตรา V-Badge และชื่อสี RGB</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Vault Setup Guide, Servers, Accounts & License Modal -->
+    <div id="kvSetupGuideModal" class="kv-sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="kvSetupGuideModalTitle">
+        <div class="kv-sheet-panel kv-sheet-panel-lg">
+            <div class="kv-sheet-head">
+                <h3 id="kvSetupGuideModalTitle" class="kv-sheet-title" data-i18n="setupGuideTitle">คู่มือการตั้งค่า</h3>
+                <button type="button" class="kv-sheet-close" data-close-modal="kvSetupGuideModal" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="kv-sheet-tabs" id="kvGuideTabs" role="tablist">
+                <button type="button" class="kv-sheet-tab is-active" data-guide-tab="steps" role="tab" aria-selected="true" data-i18n="guideTabSteps">วิธีตั้งค่า</button>
+                <button type="button" class="kv-sheet-tab" data-guide-tab="server" role="tab" aria-selected="false" data-i18n="guideTabServer">เซิร์ฟเวอร์ &amp; Happ</button>
+                <button type="button" class="kv-sheet-tab" data-guide-tab="account" role="tab" aria-selected="false" data-i18n="guideTabAccount">คีย์ &amp; ไอดีเกม</button>
+            </div>
+
+            <div class="kv-sheet-body">
+                <!-- Sub-Pane 1: 3-Step Setup Guide -->
+                <div class="kv-guide-pane is-active" data-guide-pane="steps">
+                    <div class="kv-step-card">
+                        <div class="kv-step-num mono">01</div>
+                        <div class="kv-step-copy">
+                            <div class="kv-step-title" data-i18n="step1Title">ติดตั้งแอป HAPP</div>
+                            <p class="kv-step-desc" data-i18n="step1Desc">ติดตั้งแอป Happ จาก App Store (iOS) หรือ Google Play / happ.su (Android)</p>
+                            <a href="https://www.happ.su/" target="_blank" rel="noopener" class="kv-sheet-btn" data-i18n="step1Cta">ดาวน์โหลด HAPP ทางการ ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="kv-step-card">
+                        <div class="kv-step-num mono">02</div>
+                        <div class="kv-step-copy">
+                            <div class="kv-step-title" data-i18n="step2Title">นำเข้าโปรไฟล์ ZENX</div>
+                            <p class="kv-step-desc" data-i18n="step2Desc">กดปุ่มเพิ่มไปยัง HAPP ที่หน้าแรก หรือคัดลอกลิงก์ซับไปวางในแอป Happ เพื่อเพิ่มโหนดอัตโนมัติ</p>
+                            <button type="button" id="licenseImportHappBtn" class="kv-sheet-btn kv-sheet-btn-primary" data-i18n="addToHappCta">เพิ่มไปยัง HAPP</button>
+                        </div>
+                    </div>
+
+                    <div class="kv-step-card">
+                        <div class="kv-step-num mono">03</div>
+                        <div class="kv-step-copy">
+                            <div class="kv-step-title" data-i18n="step3Title">เปิดฟีเจอร์แล้วเข้าเกม</div>
+                            <p class="kv-step-desc" data-i18n="step3Desc">เลือกเปิดฟีเจอร์ที่ต้องการในแท็บฟีเจอร์ เชื่อมต่อโปรไฟล์ ZENX ใน Happ แล้วเข้าเล่นเกมได้ทันที</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Pane 2: Server Nodes, Ping, Copy Links & Split-Tunnel -->
+                <div class="kv-guide-pane" data-guide-pane="server">
+                    <div class="kv-sheet-bar">
+                        <span class="kv-slider-label" data-i18n="regionNodesBar">SERVER · AUTO BALANCE (ZENX)</span>
+                        <span id="licenseNodeSummary" class="kv-slider-label mono">AUTO · ONLINE</span>
+                    </div>
+
+                    <div class="kv-sheet-actions-2">
+                        <button type="button" id="licensePingAllBtn" class="kv-sheet-btn"><span id="pingAllBtnText" data-i18n="pingAllBtn">PING ALL</span></button>
+                        <button type="button" id="licenseVerifyBtn" class="kv-sheet-btn"><span id="verifyBtnText" data-i18n="verifyBtn">VERIFY</span></button>
+                    </div>
+                    <div id="regionVerifyStrip" class="region-verify-strip hidden" role="status" aria-live="polite">
+                        <span id="regionVerifyDot" class="sq-dot online"></span>
+                        <span id="regionVerifyText"></span>
+                    </div>
+
+                    <div class="proto-switcher-card" style="margin-bottom:10px">
+                        <div class="proto-switcher-head" style="margin-bottom:0">
+                            <span class="proto-switcher-title">โปรโตคอลอัตโนมัติ (Auto Failover)</span>
+                            <span id="serverProtoBadge" class="proto-badge-pill is-hy2 mono">AUTO · HYSTERIA2</span>
+                        </div>
+                    </div>
+
+                    <div id="licenseNodesList" class="nodes-stack"></div>
+
+                    <button type="button" id="licenseCopySubBtn" class="kv-sheet-btn">คัดลอกลิงก์ Happ</button>
+
+                    <div class="kv-sheet-box">
+                        <div class="kv-sub-row" style="border:0;padding:0;background:transparent">
+                            <div>
+                                <div class="kv-sheet-box-title">Split-Tunnel Routing <span id="splitModeBadge" class="t-badge t-badge-emerald" style="margin-left:6px">DIRECT LOGIN IP</span></div>
+                                <div class="kv-sheet-box-sub" data-i18n="splitTunnelSub">ล็อกอิน Garena ใช้ IP เน็ตบ้าน · ส่งเฉพาะ UDP แมตช์เข้า Proxy</div>
+                            </div>
+                            <label class="kv-switch kv-switch-sm" aria-label="Toggle Split-Tunnel">
+                <input type="checkbox" id="toggleSplitTunnel" checked>
+                <span class="kv-switch-track"><span class="kv-switch-knob"></span></span>
+              </label>
+                        </div>
+                        <button type="button" id="importHappRoutingBtn" class="kv-sheet-btn kv-sheet-btn-primary" style="margin-top:12px" data-i18n="updateSplitRoutingBtn">อัปเดต Split-Tunnel ใน Happ</button>
+                    </div>
+                </div>
+
+                <!-- Sub-Pane 3: Bound Game Accounts & License Key Details -->
+                <div class="kv-guide-pane" data-guide-pane="account">
+                    <div class="kv-sheet-box" id="gameAccountsCard">
+                        <div class="kv-sheet-bar">
+                            <span class="kv-sheet-box-title" data-i18n="gameAccountsTitle">รหัสเกมที่ผูกไว้</span>
+                            <span id="accountsSlotBadge" class="kv-slider-label mono">0 / 5</span>
+                        </div>
+                        <span id="accountsModeBadge" class="hidden">AUTO-BIND</span>
+                        <span id="accountsSlotSummary" class="hidden">0 / 5 USED</span>
+                        <p id="accountsModeDesc" class="kv-sheet-box-sub">เชื่อมต่อ Happ แล้วเข้าเล่นเกมได้เลย ระบบจะจดจำรหัส Free Fire อัตโนมัติสูงสุด 5 ไอดีต่อคีย์</p>
+
+                        <div id="accountsBlockedBox" class="uid-blocked-inline hidden" role="alert">
+                            <div class="uid-blocked-inline-body">
+                                <strong id="accountsBlockedTitle">ตรวจพบรหัสที่ยังไม่ได้ผูก</strong>
+                                <div id="accountsBlockedDetail" class="mono"></div>
+                            </div>
+                            <button type="button" id="quickBindBlockedBtn" class="kv-sheet-btn kv-sheet-btn-primary hidden" data-i18n="quickBindBtn">ผูก UID นี้เลย</button>
+                        </div>
+
+                        <div id="boundAccountsList" class="uid-list">
+                            <div class="uid-empty">กำลังโหลดรายชื่อรหัสเกม...</div>
+                        </div>
+
+                        <form id="addUidForm" class="uid-add-form" autocomplete="off" style="margin-top:10px">
+                            <div class="uid-add-grid">
+                                <input id="inputAddUid" class="kv-sheet-input mono" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="15" placeholder="Free Fire UID (6–15 หลัก)" required>
+                                <input id="inputAddUidLabel" class="kv-sheet-input" type="text" maxlength="48" placeholder="ชื่อเล่น (ไม่บังคับ)">
+                            </div>
+                            <button type="submit" id="addUidSubmitBtn" class="kv-sheet-btn kv-sheet-btn-primary" data-i18n="addUidBtn">+ เพิ่มรหัสเกมล่วงหน้า</button>
+                        </form>
+                    </div>
+
+                    <div class="kv-sheet-box">
+                        <div class="kv-sheet-bar">
+                            <span class="kv-sheet-box-title" data-i18n="licenseDetailsTitle">รายละเอียด LICENSE KEY</span>
+                            <span id="licenseDetailBadge" class="t-badge t-badge-emerald"><span class="sq-dot online"></span><span>ACTIVE</span></span>
+                        </div>
+                        <div class="kv-detail-list">
+                            <div class="kv-detail-row"><span class="kv-detail-k">KEY</span><span id="detailKeyVal" class="kv-detail-v mono">--</span></div>
+                            <div class="kv-detail-row"><span class="kv-detail-k">REMAINING</span><span id="detailRemainVal" class="kv-detail-v mono">--</span></div>
+                            <div class="kv-detail-row"><span class="kv-detail-k">EXPIRES</span><span id="detailExpireVal" class="kv-detail-v mono">--</span></div>
+                            <div class="kv-detail-row"><span class="kv-detail-k">DEVICES</span><span id="detailTierVal" class="kv-detail-v mono">--</span></div>
+                            <div class="kv-detail-row"><span class="kv-detail-k">HWID</span><span id="detailHwidVal" class="kv-detail-v mono">--</span></div>
+                            <div class="kv-detail-row"><span class="kv-detail-k">WEAPON TABLE</span><span id="detailWtVal" class="kv-detail-v mono">--</span></div>
+                            <div class="kv-detail-row"><span class="kv-detail-k">SAFETY</span><span id="detailCleanVal" class="kv-detail-v">0% ตัวจม · 0% กระสุน 0/0</span></div>
+                        </div>
+                        <button type="button" id="detailCopyKeyBtn" class="kv-sheet-btn" style="margin-top:12px">COPY KEY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ob49SkinDrawerBackdrop" class="skin-drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ob49DrawerTitle">
+        <div class="skin-drawer-panel">
+            <div class="skin-drawer-head">
+                <h3 id="ob49DrawerTitle" class="skin-drawer-title">คลังสกิน OB56</h3>
+                <button type="button" id="ob49DrawerClose" class="skin-drawer-close" aria-label="ปิด">&times;</button>
+            </div>
+            <div class="skin-drawer-controls">
+                <input id="ob49DrawerSearch" class="identity-input" type="search" placeholder="ค้นหาชื่อสกิน EN/TH หรือรหัส 9 หลัก (เช่น sakura, ซากุระ, 204000103)...">
+                <div class="chip-row" id="ob49DrawerGenderBar">
+                    <button type="button" class="t-chip is-selected" data-gender="all">ทุกเพศ</button>
+                    <button type="button" class="t-chip" data-gender="male">ชาย</button>
+                    <button type="button" class="t-chip" data-gender="female">หญิง</button>
+                    <button type="button" class="t-chip" data-gender="unisex">ใส่ได้หมด</button>
+                </div>
+                <div class="chip-row skin-drawer-weapon-bar hidden" id="ob49DrawerWeaponBar">
+                    <button type="button" class="t-chip is-selected" data-weapon="all">ทุกปืน</button>
+                    <button type="button" class="t-chip" data-weapon="m1887">M1887</button>
+                    <button type="button" class="t-chip" data-weapon="mp40">MP40</button>
+                    <button type="button" class="t-chip" data-weapon="ak47">AK47</button>
+                    <button type="button" class="t-chip" data-weapon="m4a1">M4A1</button>
+                    <button type="button" class="t-chip" data-weapon="scar">SCAR</button>
+                    <button type="button" class="t-chip" data-weapon="awm">AWM</button>
+                    <button type="button" class="t-chip" data-weapon="m590">M590</button>
+                    <button type="button" class="t-chip" data-weapon="m1014">M1014</button>
+                    <button type="button" class="t-chip" data-weapon="ump">UMP</button>
+                    <button type="button" class="t-chip" data-weapon="groza">GROZA</button>
+                    <button type="button" class="t-chip" data-weapon="woodpecker">Woodpecker</button>
+                    <button type="button" class="t-chip" data-weapon="ac80">AC80</button>
+                    <button type="button" class="t-chip" data-weapon="deserteagle">Desert Eagle</button>
+                    <button type="button" class="t-chip" data-weapon="katana">Katana</button>
+                    <button type="button" class="t-chip" data-weapon="gloowall">Gloo Wall</button>
+                </div>
+                <div class="chip-row" id="ob49DrawerRarityBar">
+                    <button type="button" class="t-chip is-selected" data-rarity="all">ทั้งหมด</button>
+                    <button type="button" class="t-chip" data-rarity="evo">EVO</button>
+                    <button type="button" class="t-chip" data-rarity="mythic">MYTHIC</button>
+                    <button type="button" class="t-chip" data-rarity="legendary">LEGENDARY</button>
+                    <button type="button" class="t-chip" data-rarity="epic">EPIC</button>
+                    <button type="button" class="t-chip" data-rarity="rare">RARE</button>
+                </div>
+                <div id="ob49DrawerCountMeta" class="skin-drawer-meta mono">กำลังโหลดคลังสกิน OB56...</div>
+            </div>
+            <div id="ob49DrawerGrid" class="skin-drawer-grid"></div>
+            <div id="ob49DrawerSentinel" class="skin-drawer-sentinel hidden"></div>
+            <button type="button" id="ob49DrawerLoadMoreBtn" class="skin-drawer-loadmore-btn hidden">โหลดเพิ่ม</button>
+            <div class="skin-custom-id-row">
+                <input id="ob49DrawerCustomId" class="identity-input mono" type="number" min="1" step="1" placeholder="กรอก Custom Item ID เอง (เช่น 211000016)">
+                <button type="button" id="ob49DrawerCustomApply" class="btn btn-primary btn-sm">ใช้ ID นี้</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="/assets/app.js?v=10.6" defer></script>
+    <script src="/assets/ob49_upgrade.js?v=8.2" defer></script>
+</body>
+
+</html>
